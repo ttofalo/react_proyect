@@ -7,6 +7,7 @@ function Home() {
     const [pokemons, setPokemons] = useState([]);
     const appName = "App";
 
+
     useEffect (() => {
         const fetchPokemons = async () => {
 
@@ -14,7 +15,9 @@ function Home() {
                 const response = await fetch("https://pokeapi.co/api/v2/pokemon?limit=5");
                 const data = await response.json();
                 setPokemons(data.results)
-            } catch (error) {}
+            } catch (error) {
+                console.error("Error fetching pokemons:", error);
+            }
         }
         fetchPokemons();
     }, []);
